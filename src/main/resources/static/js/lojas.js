@@ -1,10 +1,12 @@
 import { config } from "./config.js";
 import { chamarApi } from "./api.js";
 import {
-    criarBotao, criarCelula, criarTabela, executar, mostrarCarregando, mostrarMensagem, mostrarVazio
+    criarBotao, criarCelula, criarCelulaComDetalhe, criarTabela,
+    executar, mostrarCarregando, mostrarMensagem, mostrarVazio
 } from "./interface.js";
 
 const formulario = document.querySelector("#formLoja");
+const painelFormulario = document.querySelector("#painelFormulario");
 const lista = document.querySelector("#listaLojas");
 const tituloFormulario = document.querySelector("#tituloFormulario");
 const botaoSalvar = document.querySelector("#salvarLoja");
@@ -14,9 +16,10 @@ let lojaEmEdicao = null;
 function cancelarEdicao() {
     lojaEmEdicao = null;
     formulario.reset();
-    tituloFormulario.textContent = "Cadastrar loja";
-    botaoSalvar.textContent = "Cadastrar loja";
+    tituloFormulario.textContent = "Nova loja";
+    botaoSalvar.textContent = "Cadastrar";
     botaoCancelar.hidden = true;
+    painelFormulario.classList.remove("editando");
 }
 
 async function editarLoja(id) {
@@ -28,6 +31,8 @@ async function editarLoja(id) {
     tituloFormulario.textContent = "Editar loja";
     botaoSalvar.textContent = "Salvar alterações";
     botaoCancelar.hidden = false;
+    painelFormulario.classList.add("editando");
+    painelFormulario.scrollIntoView({ behavior: "smooth", block: "nearest" });
     formulario.elements.nome.focus();
 }
 
@@ -40,11 +45,19 @@ async function excluirLoja(id) {
         cancelarEdicao();
     }
     await carregarLojas();
-    mostrarMensagem("Loja excluída com sucesso.");
+    mostrarMensagem("Loja excluída.");
 }
 
 function criarLinha(loja) {
     const linha = document.createElement("tr");
+
+    const equipe = criarCelula(`${loja.totalColaboradores} pessoa(s) `, "Equipe");
+    if (loja.totalColaboradores < loja.minimoPorDia) {
+        const selo = document.createElement("span");
+        selo.className = "selo selo-erro";
+        selo.textContent = "menor que o mínimo";
+        equipe.append(selo);
+    }
 
     const linkEscala = document.createElement("a");
     linkEscala.className = "botao-link botao-pequeno";
@@ -54,16 +67,15 @@ function criarLinha(loja) {
     const celulaAcoes = document.createElement("td");
     celulaAcoes.className = "acoes-tabela";
     celulaAcoes.append(
+        linkEscala,
         criarBotao("Editar", "botao-secundario", () => executar(() => editarLoja(loja.id))),
-        criarBotao("Excluir", "botao-perigo", () => executar(() => excluirLoja(loja.id))),
-        linkEscala
+        criarBotao("Excluir", "botao-perigo", () => executar(() => excluirLoja(loja.id)))
     );
 
     linha.append(
-        criarCelula(loja.nome, "Nome"),
-        criarCelula(loja.cidade, "Cidade"),
-        criarCelula(loja.minimoPorDia, "Mínimo por dia"),
-        criarCelula(loja.totalColaboradores, "Colaboradores"),
+        criarCelulaComDetalhe(loja.nome, loja.cidade, "Loja"),
+        criarCelula(`${loja.minimoPorDia} por dia`, "Mínimo"),
+        equipe,
         celulaAcoes
     );
     return linha;
@@ -78,7 +90,7 @@ async function carregarLojas() {
         return;
     }
 
-    const tabela = criarTabela(["Nome", "Cidade", "Mínimo por dia", "Colaboradores", "Ações"]);
+    const tabela = criarTabela(["Loja", "Mínimo", "Equipe", ""]);
     tabela.tBodies[0].append(...lojas.map(criarLinha));
     lista.replaceChildren(tabela);
 }
@@ -98,14 +110,10 @@ formulario.addEventListener("submit", evento => {
 
         cancelarEdicao();
         await carregarLojas();
-        mostrarMensagem(editando ? "Loja atualizada com sucesso." : "Loja cadastrada com sucesso.");
+        mostrarMensagem(editando ? "Loja atualizada." : "Loja cadastrada.");
     });
 });
 
 botaoCancelar.addEventListener("click", cancelarEdicao);
-document.querySelector("#atualizar").addEventListener("click", () => executar(async () => {
-    await carregarLojas();
-    mostrarMensagem("Dados atualizados.");
-}, lista));
 
 executar(carregarLojas, lista);

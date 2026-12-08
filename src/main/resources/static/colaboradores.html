@@ -9,15 +9,14 @@
   <script type="module" src="js/colaboradores.js"></script>
 </head>
 <body>
-  <header>
+  <header class="topo">
     <div class="conteudo">
-      <h1>Escala 5x2</h1>
-      <p>Equipe de cada loja</p>
+      <a class="marca" href="index.html">Escala <span>5x2</span></a>
       <nav aria-label="Navegação principal">
         <a href="index.html">Início</a>
-        <a href="lojas.html">Lojas</a>
-        <a href="colaboradores.html" aria-current="page">Colaboradores</a>
         <a href="escala.html">Escala</a>
+        <a href="colaboradores.html" aria-current="page">Colaboradores</a>
+        <a href="lojas.html">Lojas</a>
       </nav>
     </div>
   </header>
@@ -25,35 +24,37 @@
   <main class="conteudo">
     <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
 
-    <section class="painel" aria-labelledby="tituloFormulario">
-      <h2 id="tituloFormulario">Cadastrar colaborador</h2>
-      <form id="formColaborador">
-        <div class="campos">
-          <label>Nome<input name="nome" required maxlength="100" placeholder="Ex.: Ana Souza"></label>
-          <label>Cargo<input name="cargo" required maxlength="60" placeholder="Ex.: Vendedora"></label>
-          <label>Loja<select name="lojaId" id="lojaColaborador" required></select></label>
-        </div>
-        <div class="acoes">
-          <button type="submit" id="salvarColaborador">Cadastrar colaborador</button>
-          <button type="button" class="botao-secundario" id="cancelarEdicao" hidden>Cancelar edição</button>
-        </div>
-      </form>
-    </section>
+    <div class="cabecalho-pagina">
+      <h1>Colaboradores</h1>
+      <p>A equipe de cada loja e as folgas já lançadas.</p>
+    </div>
 
-    <section class="painel" aria-labelledby="tituloLista">
-      <div class="secao-titulo">
-        <h2 id="tituloLista">Colaboradores</h2>
-        <button type="button" class="botao-secundario" id="atualizar">Atualizar</button>
-      </div>
-      <div class="filtros">
-        <label>Buscar por nome<input type="search" id="busca" placeholder="Digite parte do nome"></label>
-        <label>Filtrar por loja<select id="filtroLoja"></select></label>
-      </div>
-      <p id="contador" class="contador"></p>
-      <div id="listaColaboradores"></div>
-    </section>
+    <div class="layout-cadastro">
+      <section class="painel" id="painelFormulario" aria-labelledby="tituloFormulario">
+        <h2 id="tituloFormulario">Novo colaborador</h2>
+        <form id="formColaborador">
+          <label>Nome<input name="nome" required maxlength="100" placeholder="Ana Souza"></label>
+          <label>Cargo<input name="cargo" required maxlength="60" placeholder="Vendedora"></label>
+          <label>Loja<select name="lojaId" id="lojaColaborador" required></select></label>
+          <div class="acoes">
+            <button type="submit" id="salvarColaborador">Cadastrar</button>
+            <button type="button" class="botao-secundario" id="cancelarEdicao" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="painel" aria-labelledby="tituloLista">
+        <h2 id="tituloLista">Equipe</h2>
+        <div class="filtros">
+          <label>Buscar por nome<input type="search" id="busca" placeholder="Digite um nome"></label>
+          <label>Loja<select id="filtroLoja"></select></label>
+        </div>
+        <p id="contador" class="contador"></p>
+        <div id="listaColaboradores"></div>
+      </section>
+    </div>
   </main>
 
-  <footer>Escala 5x2 · protótipo acadêmico (IFSUL – TSI) · dados fictícios</footer>
+  <footer>Protótipo acadêmico · IFSUL TSI · dados fictícios</footer>
 </body>
 </html>

@@ -9,15 +9,14 @@
   <script type="module" src="js/inicio.js"></script>
 </head>
 <body>
-  <header>
+  <header class="topo">
     <div class="conteudo">
-      <h1>Escala 5x2</h1>
-      <p>Folgas semanais da equipe, com cobertura mínima garantida em todos os dias da loja.</p>
+      <a class="marca" href="index.html">Escala <span>5x2</span></a>
       <nav aria-label="Navegação principal">
         <a href="index.html" aria-current="page">Início</a>
-        <a href="lojas.html">Lojas</a>
-        <a href="colaboradores.html">Colaboradores</a>
         <a href="escala.html">Escala</a>
+        <a href="colaboradores.html">Colaboradores</a>
+        <a href="lojas.html">Lojas</a>
       </nav>
     </div>
   </header>
@@ -25,27 +24,22 @@
   <main class="conteudo">
     <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
 
-    <section class="painel" aria-labelledby="tituloSobre">
-      <h2 id="tituloSobre">Sobre o sistema</h2>
-      <p>
-        Na escala 5x2, cada colaborador trabalha 5 dias e folga 2 por semana. O gerente lança as folgas
-        da equipe e o sistema confere cada lançamento: <strong>nenhuma folga pode deixar um dia da loja
-        abaixo do mínimo de colaboradores</strong>. A semana fica montada automaticamente, com alertas
-        do que ainda falta.
-      </p>
-      <ol>
-        <li>Cadastre a loja e o mínimo de colaboradores por dia em <a href="lojas.html">Lojas</a>.</li>
-        <li>Cadastre a equipe em <a href="colaboradores.html">Colaboradores</a>.</li>
-        <li>Em <a href="escala.html">Escala</a>, lance as folgas, acompanhe a semana e exporte a escala em JSON.</li>
+    <section class="hero" aria-labelledby="tituloInicio">
+      <h1 id="tituloInicio">Folgas da semana sem deixar a loja descoberta</h1>
+      <p>Lance as 2 folgas de cada pessoa e veja na hora se algum dia fica abaixo do mínimo.</p>
+      <ol class="passos">
+        <li><a href="lojas.html"><span>1</span>Cadastre as lojas</a></li>
+        <li><a href="colaboradores.html"><span>2</span>Cadastre a equipe</a></li>
+        <li><a href="escala.html"><span>3</span>Monte a escala</a></li>
       </ol>
     </section>
 
-    <section class="painel" aria-labelledby="tituloLojas">
+    <section aria-labelledby="tituloLojas">
       <h2 id="tituloLojas">Lojas</h2>
       <div id="cartoesLojas" class="cartoes"></div>
     </section>
   </main>
 
-  <footer>Escala 5x2 · protótipo acadêmico (IFSUL – TSI) · dados fictícios</footer>
+  <footer>Protótipo acadêmico · IFSUL TSI · dados fictícios</footer>
 </body>
 </html>

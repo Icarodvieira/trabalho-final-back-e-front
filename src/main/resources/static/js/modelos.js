@@ -1,7 +1,7 @@
 import { config } from "./config.js";
-import { criarBotao, criarCelula } from "./interface.js";
+import { abreviarDia, criarBotao, criarCelula, criarCelulaComDetalhe } from "./interface.js";
 
-// Representa um colaborador vindo da API e sabe criar a própria linha da tabela
+// Representa um colaborador vindo da API e sabe se desenhar na tela
 export class Colaborador {
     constructor(dados) {
         this.id = dados.id;
@@ -17,23 +17,31 @@ export class Colaborador {
     }
 
     descricaoFolgas() {
-        if (this.quantidadeFolgas === 0) {
-            return "Nenhuma folga lançada";
-        }
-        return this.diasFolga.join(", ");
+        return `${this.quantidadeFolgas} de ${config.folgasPorSemana} folgas`;
     }
 
-    // acoes: objeto com as funções aoEditar(id) e aoExcluir(id)
+    // Selo amarelo quando faltam folgas, verde quando está completo
+    criarSelo() {
+        const selo = document.createElement("span");
+        selo.className = this.temFolgasPendentes() ? "selo selo-pendente" : "selo selo-ok";
+        selo.textContent = this.descricaoFolgas();
+        return selo;
+    }
+
+    // Linha da tabela de colaboradores. acoes: { aoEditar(id), aoExcluir(id) }
     criarLinha(acoes) {
         const linha = document.createElement("tr");
 
-        const folgas = criarCelula(this.descricaoFolgas(), "Folgas");
-        if (this.temFolgasPendentes()) {
-            const selo = document.createElement("span");
-            selo.className = "selo";
-            selo.textContent = `Folgas pendentes (${this.quantidadeFolgas}/${config.folgasPorSemana})`;
-            folgas.append(selo);
+        const folgas = document.createElement("td");
+        folgas.dataset.rotulo = "Folgas";
+        for (const dia of this.diasFolga) {
+            const etiqueta = document.createElement("span");
+            etiqueta.className = "chip";
+            etiqueta.textContent = abreviarDia(dia);
+            etiqueta.title = dia;
+            folgas.append(etiqueta);
         }
+        folgas.append(this.criarSelo());
 
         const celulaAcoes = document.createElement("td");
         celulaAcoes.className = "acoes-tabela";
@@ -43,8 +51,7 @@ export class Colaborador {
         );
 
         linha.append(
-            criarCelula(this.nome, "Nome"),
-            criarCelula(this.cargo, "Cargo"),
+            criarCelulaComDetalhe(this.nome, this.cargo, "Colaborador"),
             criarCelula(this.lojaNome, "Loja"),
             folgas,
             celulaAcoes
@@ -53,12 +60,11 @@ export class Colaborador {
     }
 }
 
-// Representa um dia da escala e sabe criar a própria coluna da grade semanal
+// Representa um dia da escala (uma coluna do quadro de folgas)
 export class DiaEscala {
     constructor(dados, minimo) {
         this.diaSemana = dados.diaSemana;
-        this.trabalhando = dados.trabalhando;
-        this.folgando = dados.folgando;
+        this.nome = config.diasSemana[dados.diaSemana];
         this.quantidadeTrabalhando = dados.quantidadeTrabalhando;
         this.minimo = minimo;
     }
@@ -67,55 +73,51 @@ export class DiaEscala {
         return this.quantidadeTrabalhando >= this.minimo;
     }
 
-    criarColuna() {
-        const coluna = document.createElement("article");
-        coluna.className = this.atendeMinimo() ? "dia" : "dia abaixo-minimo";
+    // Mesma regra do backend: mais uma folga tira uma pessoa do trabalho neste dia
+    podeTerMaisUmaFolga() {
+        return this.quantidadeTrabalhando - 1 >= this.minimo;
+    }
 
-        const titulo = document.createElement("h3");
-        titulo.textContent = config.diasSemana[this.diaSemana];
-
-        const resumo = document.createElement("p");
-        resumo.className = "resumo-dia";
-        resumo.textContent = `${this.quantidadeTrabalhando} trabalhando`;
-
-        coluna.append(
-            titulo,
-            resumo,
-            criarGrupo("Trabalham", this.trabalhando),
-            criarGrupo("Folgam", this.folgando)
-        );
-
+    // Título da coluna: "Seg", com o nome completo para leitores de tela
+    criarTitulo() {
+        const titulo = document.createElement("th");
+        titulo.scope = "col";
         if (!this.atendeMinimo()) {
-            const aviso = document.createElement("p");
-            aviso.className = "aviso";
-            aviso.textContent = "Abaixo do mínimo";
-            coluna.append(aviso);
+            titulo.className = "abaixo";
         }
-        return coluna;
+        const abreviacao = document.createElement("abbr");
+        abreviacao.title = this.nome;
+        abreviacao.textContent = abreviarDia(this.nome);
+        titulo.append(abreviacao);
+        return titulo;
+    }
+
+    // Rodapé da coluna: "3/3" em verde, ou em vermelho se estiver abaixo do mínimo
+    criarContagem() {
+        const celula = document.createElement("td");
+        const contagem = document.createElement("span");
+        contagem.className = this.atendeMinimo() ? "contagem" : "contagem abaixo";
+        contagem.textContent = `${this.quantidadeTrabalhando}/${this.minimo}`;
+        contagem.title = `${this.quantidadeTrabalhando} trabalhando, mínimo ${this.minimo}`;
+        celula.append(contagem);
+        return celula;
     }
 }
 
-// Subtítulo + lista de nomes (ou "Ninguém") dentro de uma coluna do dia
-function criarGrupo(titulo, nomes) {
-    const grupo = document.createElement("div");
-    const subtitulo = document.createElement("h4");
-    subtitulo.textContent = titulo;
-    grupo.append(subtitulo);
+// Números da semana usados no início e na escala
+export function resumirEscala(escala) {
+    const necessarias = escala.totalColaboradores * config.folgasPorSemana;
+    // Soma quantas pessoas folgam em cada dia = total de folgas lançadas
+    const lancadas = escala.dias.reduce((soma, dia) => soma + dia.folgando.length, 0);
+    // Em cada dia cabem (total - mínimo) folgas sem deixar o dia abaixo do mínimo
+    const vagas = Math.max(escala.totalColaboradores - escala.minimoPorDia, 0) * 7;
 
-    if (nomes.length === 0) {
-        const nenhum = document.createElement("p");
-        nenhum.className = "vazio";
-        nenhum.textContent = "Ninguém";
-        grupo.append(nenhum);
-        return grupo;
+    let situacao = { texto: "Escala completa", classe: "selo-ok" };
+    if (escala.dias.some(dia => !dia.atendeMinimo)) {
+        situacao = { texto: "Abaixo do mínimo", classe: "selo-erro" };
+    } else if (lancadas < necessarias) {
+        situacao = { texto: `Faltam ${necessarias - lancadas} folga(s)`, classe: "selo-pendente" };
     }
 
-    const lista = document.createElement("ul");
-    for (const nome of nomes) {
-        const item = document.createElement("li");
-        item.textContent = nome;
-        lista.append(item);
-    }
-    grupo.append(lista);
-    return grupo;
+    return { necessarias, lancadas, vagas, situacao };
 }

@@ -1,21 +1,33 @@
 import { config } from "./config.js";
 import { chamarApi } from "./api.js";
-import { escaparHtml, executar, mostrarCarregando, mostrarVazio } from "./interface.js";
+import { abreviarDia, escaparHtml, executar, mostrarCarregando, mostrarVazio } from "./interface.js";
+import { resumirEscala } from "./modelos.js";
 
 const cartoes = document.querySelector("#cartoesLojas");
 
-// Cartão montado com template string: escaparHtml impede que um nome com "<" vire HTML
-function criarCartao(loja) {
-    const quadroInsuficiente = loja.totalColaboradores < loja.minimoPorDia;
-    const cartao = document.createElement("article");
-    cartao.className = "cartao";
+// Cartão montado com template string; escaparHtml impede que um nome com "<" vire HTML
+function criarCartao(loja, escala) {
+    const resumo = resumirEscala(escala);
+
+    // Sete quadradinhos com quantas pessoas trabalham em cada dia (vermelho se abaixo do mínimo)
+    const dias = escala.dias.map(dia => `
+        <li class="${dia.atendeMinimo ? "" : "abaixo"}" title="${escaparHtml(dia.diaNome)}: ${dia.quantidadeTrabalhando} trabalhando">
+            <span>${abreviarDia(config.diasSemana[dia.diaSemana])}</span>
+            <strong>${dia.quantidadeTrabalhando}</strong>
+        </li>`).join("");
+
+    const cartao = document.createElement("a");
+    cartao.className = "cartao-loja";
+    cartao.href = `escala.html?loja=${loja.id}`;
     cartao.innerHTML = `
-        <h3>${escaparHtml(loja.nome)}</h3>
-        <p>${escaparHtml(loja.cidade)}</p>
-        <p><strong>Mínimo por dia:</strong> ${loja.minimoPorDia}</p>
-        <p><strong>Colaboradores:</strong> ${loja.totalColaboradores}</p>
-        ${quadroInsuficiente ? '<p class="aviso">Equipe menor que o mínimo por dia</p>' : ""}
-        <a class="botao-link" href="escala.html?loja=${loja.id}">Ver escala</a>
+        <div class="cartao-topo">
+            <h3>${escaparHtml(loja.nome)}</h3>
+            <span class="selo ${resumo.situacao.classe}">${escaparHtml(resumo.situacao.texto)}</span>
+        </div>
+        <p>${escaparHtml(loja.cidade)} · ${loja.totalColaboradores} pessoa(s) · mínimo ${loja.minimoPorDia} por dia</p>
+        <ul class="mini-semana" aria-label="Pessoas trabalhando em cada dia">${dias}</ul>
+        <progress max="${Math.max(resumo.necessarias, 1)}" value="${resumo.lancadas}"></progress>
+        <p>${resumo.lancadas} de ${resumo.necessarias} folgas lançadas</p>
     `;
     return cartao;
 }
@@ -28,7 +40,12 @@ async function carregarLojas() {
         mostrarVazio(cartoes, "Nenhuma loja cadastrada. Comece pela página Lojas.");
         return;
     }
-    cartoes.replaceChildren(...lojas.map(criarCartao));
+
+    // Busca a escala de todas as lojas ao mesmo tempo
+    const escalas = await Promise.all(
+        lojas.map(loja => chamarApi(`${config.endpoints.lojas}/${loja.id}/escala`))
+    );
+    cartoes.replaceChildren(...lojas.map((loja, indice) => criarCartao(loja, escalas[indice])));
 }
 
 executar(carregarLojas, cartoes);

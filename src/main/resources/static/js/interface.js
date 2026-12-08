@@ -1,9 +1,17 @@
 // Funções de interface compartilhadas por todas as páginas
 
+let temporizadorMensagem = null;
+
+// Mensagem flutuante na parte de baixo da tela; some sozinha (erros ficam mais tempo)
 export function mostrarMensagem(texto, erro = false) {
     const mensagem = document.querySelector("#mensagem");
     mensagem.textContent = texto;
     mensagem.className = erro ? "mensagem visivel erro" : "mensagem visivel";
+
+    clearTimeout(temporizadorMensagem);
+    temporizadorMensagem = setTimeout(() => {
+        mensagem.className = "mensagem";
+    }, erro ? 8000 : 4000);
 }
 
 // Converte caracteres especiais (<, >, &...) para que um texto nunca vire HTML
@@ -11,6 +19,11 @@ export function escaparHtml(valor) {
     const elemento = document.createElement("span");
     elemento.textContent = String(valor ?? "");
     return elemento.innerHTML;
+}
+
+// "segunda-feira" ou "Segunda-feira" -> "Seg"
+export function abreviarDia(nome) {
+    return nome.charAt(0).toUpperCase() + nome.slice(1, 3);
 }
 
 // Recria as opções de um <select> mantendo a opção escolhida, se ela ainda existir
@@ -47,7 +60,7 @@ export function criarBotao(texto, classe, aoClicar) {
     return botao;
 }
 
-// O rótulo aparece antes do valor quando a tabela vira lista no celular (ver style.css)
+// O rótulo aparece antes do valor quando a tabela vira cartão no celular (ver style.css)
 export function criarCelula(texto, rotulo) {
     const celula = document.createElement("td");
     celula.textContent = texto;
@@ -55,8 +68,24 @@ export function criarCelula(texto, rotulo) {
     return celula;
 }
 
+// Célula com texto principal em negrito e um detalhe menor embaixo (ex.: nome e cargo)
+export function criarCelulaComDetalhe(texto, detalhe, rotulo) {
+    const celula = document.createElement("td");
+    celula.dataset.rotulo = rotulo;
+
+    const principal = document.createElement("strong");
+    principal.textContent = texto;
+    const secundario = document.createElement("span");
+    secundario.className = "detalhe";
+    secundario.textContent = detalhe;
+
+    celula.append(principal, secundario);
+    return celula;
+}
+
 export function criarTabela(titulos) {
     const tabela = document.createElement("table");
+    tabela.className = "tabela-responsiva";
     const linhaTitulos = tabela.createTHead().insertRow();
     for (const titulo of titulos) {
         const celula = document.createElement("th");

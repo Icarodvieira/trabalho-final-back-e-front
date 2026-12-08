@@ -9,15 +9,14 @@
   <script type="module" src="js/lojas.js"></script>
 </head>
 <body>
-  <header>
+  <header class="topo">
     <div class="conteudo">
-      <h1>Escala 5x2</h1>
-      <p>Lojas e mínimo de colaboradores por dia</p>
+      <a class="marca" href="index.html">Escala <span>5x2</span></a>
       <nav aria-label="Navegação principal">
         <a href="index.html">Início</a>
-        <a href="lojas.html" aria-current="page">Lojas</a>
-        <a href="colaboradores.html">Colaboradores</a>
         <a href="escala.html">Escala</a>
+        <a href="colaboradores.html">Colaboradores</a>
+        <a href="lojas.html" aria-current="page">Lojas</a>
       </nav>
     </div>
   </header>
@@ -25,30 +24,32 @@
   <main class="conteudo">
     <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
 
-    <section class="painel" aria-labelledby="tituloFormulario">
-      <h2 id="tituloFormulario">Cadastrar loja</h2>
-      <form id="formLoja">
-        <div class="campos">
-          <label>Nome<input name="nome" required maxlength="100" placeholder="Ex.: Loja Centro"></label>
-          <label>Cidade<input name="cidade" required maxlength="80" placeholder="Ex.: Pelotas"></label>
-          <label>Mínimo de colaboradores por dia<input name="minimoPorDia" type="number" min="1" required value="2"></label>
-        </div>
-        <div class="acoes">
-          <button type="submit" id="salvarLoja">Cadastrar loja</button>
-          <button type="button" class="botao-secundario" id="cancelarEdicao" hidden>Cancelar edição</button>
-        </div>
-      </form>
-    </section>
+    <div class="cabecalho-pagina">
+      <h1>Lojas</h1>
+      <p>Quantas pessoas cada loja precisa trabalhando por dia.</p>
+    </div>
 
-    <section class="painel" aria-labelledby="tituloLista">
-      <div class="secao-titulo">
+    <div class="layout-cadastro">
+      <section class="painel" id="painelFormulario" aria-labelledby="tituloFormulario">
+        <h2 id="tituloFormulario">Nova loja</h2>
+        <form id="formLoja">
+          <label>Nome<input name="nome" required maxlength="100" placeholder="Loja Centro"></label>
+          <label>Cidade<input name="cidade" required maxlength="80" placeholder="Pelotas"></label>
+          <label>Mínimo por dia<input name="minimoPorDia" type="number" min="1" required value="2"></label>
+          <div class="acoes">
+            <button type="submit" id="salvarLoja">Cadastrar</button>
+            <button type="button" class="botao-secundario" id="cancelarEdicao" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="painel" aria-labelledby="tituloLista">
         <h2 id="tituloLista">Lojas cadastradas</h2>
-        <button type="button" class="botao-secundario" id="atualizar">Atualizar</button>
-      </div>
-      <div id="listaLojas"></div>
-    </section>
+        <div id="listaLojas"></div>
+      </section>
+    </div>
   </main>
 
-  <footer>Escala 5x2 · protótipo acadêmico (IFSUL – TSI) · dados fictícios</footer>
+  <footer>Protótipo acadêmico · IFSUL TSI · dados fictícios</footer>
 </body>
 </html>

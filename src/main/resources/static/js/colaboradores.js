@@ -6,6 +6,7 @@ import {
 import { Colaborador } from "./modelos.js";
 
 const formulario = document.querySelector("#formColaborador");
+const painelFormulario = document.querySelector("#painelFormulario");
 const selecaoLoja = document.querySelector("#lojaColaborador");
 const tituloFormulario = document.querySelector("#tituloFormulario");
 const botaoSalvar = document.querySelector("#salvarColaborador");
@@ -36,7 +37,7 @@ function colaboradoresFiltrados() {
 
 function renderizarTabela() {
     const filtrados = colaboradoresFiltrados();
-    contador.textContent = `Mostrando ${filtrados.length} de ${estado.colaboradores.length} colaborador(es)`;
+    contador.textContent = `Mostrando ${filtrados.length} de ${estado.colaboradores.length}`;
 
     if (estado.colaboradores.length === 0) {
         mostrarVazio(lista, "Nenhum colaborador cadastrado.");
@@ -47,7 +48,7 @@ function renderizarTabela() {
         return;
     }
 
-    const tabela = criarTabela(["Nome", "Cargo", "Loja", "Folgas", "Ações"]);
+    const tabela = criarTabela(["Colaborador", "Loja", "Folgas", ""]);
     const acoes = {
         aoEditar: id => executar(() => editarColaborador(id)),
         aoExcluir: id => executar(() => excluirColaborador(id))
@@ -69,7 +70,7 @@ async function carregarDados() {
     estado.colaboradores = colaboradores;
     estado.lojas = lojas;
     preencherSelecao(selecaoLoja, estado.lojas, loja => loja.nome);
-    preencherSelecao(filtroLoja, estado.lojas, loja => loja.nome, "Todas as lojas");
+    preencherSelecao(filtroLoja, estado.lojas, loja => loja.nome, "Todas");
     estado.lojaFiltro = filtroLoja.value;
     renderizarTabela();
 }
@@ -77,9 +78,10 @@ async function carregarDados() {
 function cancelarEdicao() {
     estado.editandoId = null;
     formulario.reset();
-    tituloFormulario.textContent = "Cadastrar colaborador";
-    botaoSalvar.textContent = "Cadastrar colaborador";
+    tituloFormulario.textContent = "Novo colaborador";
+    botaoSalvar.textContent = "Cadastrar";
     botaoCancelar.hidden = true;
+    painelFormulario.classList.remove("editando");
 }
 
 async function editarColaborador(id) {
@@ -91,6 +93,8 @@ async function editarColaborador(id) {
     tituloFormulario.textContent = "Editar colaborador";
     botaoSalvar.textContent = "Salvar alterações";
     botaoCancelar.hidden = false;
+    painelFormulario.classList.add("editando");
+    painelFormulario.scrollIntoView({ behavior: "smooth", block: "nearest" });
     formulario.elements.nome.focus();
 }
 
@@ -103,7 +107,7 @@ async function excluirColaborador(id) {
         cancelarEdicao();
     }
     await carregarDados();
-    mostrarMensagem("Colaborador excluído com sucesso.");
+    mostrarMensagem("Colaborador excluído.");
 }
 
 formulario.addEventListener("submit", evento => {
@@ -123,7 +127,7 @@ formulario.addEventListener("submit", evento => {
 
         cancelarEdicao();
         await carregarDados();
-        mostrarMensagem(editando ? "Colaborador atualizado com sucesso." : "Colaborador cadastrado com sucesso.");
+        mostrarMensagem(editando ? "Colaborador atualizado." : "Colaborador cadastrado.");
     });
 });
 
@@ -140,9 +144,5 @@ filtroLoja.addEventListener("change", () => {
 });
 
 botaoCancelar.addEventListener("click", cancelarEdicao);
-document.querySelector("#atualizar").addEventListener("click", () => executar(async () => {
-    await carregarDados();
-    mostrarMensagem("Dados atualizados.");
-}, lista));
 
 executar(carregarDados, lista);

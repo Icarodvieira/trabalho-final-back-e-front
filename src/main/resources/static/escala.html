@@ -9,15 +9,14 @@
   <script type="module" src="js/escala.js"></script>
 </head>
 <body>
-  <header>
+  <header class="topo">
     <div class="conteudo">
-      <h1>Escala 5x2</h1>
-      <p>Folgas da semana e cobertura de cada dia</p>
+      <a class="marca" href="index.html">Escala <span>5x2</span></a>
       <nav aria-label="Navegação principal">
         <a href="index.html">Início</a>
-        <a href="lojas.html">Lojas</a>
-        <a href="colaboradores.html">Colaboradores</a>
         <a href="escala.html" aria-current="page">Escala</a>
+        <a href="colaboradores.html">Colaboradores</a>
+        <a href="lojas.html">Lojas</a>
       </nav>
     </div>
   </header>
@@ -25,55 +24,39 @@
   <main class="conteudo">
     <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
 
-    <section class="painel" aria-labelledby="tituloLoja">
-      <h2 id="tituloLoja">Loja</h2>
-      <label>Escolha a loja
-        <select id="selecaoLoja"><option value="">Carregando...</option></select>
-      </label>
-      <div id="semLoja"><p class="vazio">Selecione uma loja para ver a escala da semana.</p></div>
-    </section>
+    <div class="cabecalho-pagina">
+      <h1>Escala da semana</h1>
+      <p>Clique em um dia para lançar a folga. Clique de novo para remover.</p>
+    </div>
+
+    <div class="barra-lojas">
+      <div id="abasLojas" class="abas" role="group" aria-label="Lojas"></div>
+      <button type="button" class="botao-secundario" id="exportar">Exportar escala (JSON)</button>
+    </div>
 
     <div id="conteudoEscala" hidden>
-      <section class="painel" aria-labelledby="tituloFolga">
-        <h2 id="tituloFolga">Lançar folga</h2>
-        <form id="formFolga">
-          <div class="campos campos-duas">
-            <label>Colaborador<select name="colaboradorId" id="selecaoColaborador" required></select></label>
-            <label>Dia da semana<select name="diaSemana" id="selecaoDia" required></select></label>
-          </div>
-          <p id="dicaFolga" class="dica"></p>
-          <div class="acoes">
-            <button type="submit" id="lancarFolga">Lançar folga</button>
-          </div>
-        </form>
-      </section>
+      <dl id="indicadores" class="indicadores"></dl>
+      <p id="situacaoCapacidade" class="situacao" hidden></p>
 
-      <section class="painel" aria-labelledby="tituloSemana">
+      <section class="painel" aria-labelledby="tituloQuadro">
         <div class="secao-titulo">
-          <div>
-            <h2 id="tituloSemana">Semana</h2>
-            <p id="resumoLoja"></p>
-          </div>
-          <button type="button" id="exportar">Exportar escala (JSON)</button>
+          <h2 id="tituloQuadro">Quadro de folgas <span id="seloSituacao"></span></h2>
+          <ul class="legenda">
+            <li><span class="amostra folga"></span>Folga</li>
+            <li><span class="amostra livre"></span>Trabalha</li>
+            <li><span class="amostra bloqueada"></span>Folga não permitida</li>
+          </ul>
         </div>
-        <dl id="indicadores" class="indicadores"></dl>
-        <p id="situacaoCapacidade" class="situacao"></p>
-        <div id="grade" class="grade-semana"></div>
+        <div id="quadro" class="tabela-rolagem"></div>
       </section>
 
-      <div class="duas-colunas">
-        <section class="painel" aria-labelledby="tituloFolgas">
-          <h2 id="tituloFolgas">Folgas lançadas</h2>
-          <div id="listaFolgas"></div>
-        </section>
-        <section class="painel" aria-labelledby="tituloAlertas">
-          <h2 id="tituloAlertas">Alertas</h2>
-          <div id="listaAlertas"></div>
-        </section>
-      </div>
+      <section class="painel" aria-labelledby="tituloAlertas">
+        <h2 id="tituloAlertas">Alertas</h2>
+        <div id="listaAlertas"></div>
+      </section>
     </div>
   </main>
 
-  <footer>Escala 5x2 · protótipo acadêmico (IFSUL – TSI) · dados fictícios</footer>
+  <footer>Protótipo acadêmico · IFSUL TSI · dados fictícios</footer>
 </body>
 </html>
