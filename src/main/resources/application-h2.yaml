@@ -8,6 +8,8 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+    # Roda o data.sql só depois que o Hibernate criar as tabelas
+    defer-datasource-initialization: true
   h2:
     console:
       enabled: true
