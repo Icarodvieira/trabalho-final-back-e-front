@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escala - Escala 5x2</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/escala.js"></script>
+</head>
+<body>
+  <header>
+    <div class="conteudo">
+      <h1>Escala 5x2</h1>
+      <p>Folgas da semana e cobertura de cada dia</p>
+      <nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="colaboradores.html">Colaboradores</a>
+        <a href="escala.html" aria-current="page">Escala</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+    <section class="painel" aria-labelledby="tituloLoja">
+      <h2 id="tituloLoja">Loja</h2>
+      <label>Escolha a loja
+        <select id="selecaoLoja"><option value="">Carregando...</option></select>
+      </label>
+      <div id="semLoja"><p class="vazio">Selecione uma loja para ver a escala da semana.</p></div>
+    </section>
+
+    <div id="conteudoEscala" hidden>
+      <section class="painel" aria-labelledby="tituloFolga">
+        <h2 id="tituloFolga">Lançar folga</h2>
+        <form id="formFolga">
+          <div class="campos campos-duas">
+            <label>Colaborador<select name="colaboradorId" id="selecaoColaborador" required></select></label>
+            <label>Dia da semana<select name="diaSemana" id="selecaoDia" required></select></label>
+          </div>
+          <p id="dicaFolga" class="dica"></p>
+          <div class="acoes">
+            <button type="submit" id="lancarFolga">Lançar folga</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="painel" aria-labelledby="tituloSemana">
+        <div class="secao-titulo">
+          <div>
+            <h2 id="tituloSemana">Semana</h2>
+            <p id="resumoLoja"></p>
+          </div>
+          <button type="button" id="exportar">Exportar escala (JSON)</button>
+        </div>
+        <dl id="indicadores" class="indicadores"></dl>
+        <p id="situacaoCapacidade" class="situacao"></p>
+        <div id="grade" class="grade-semana"></div>
+      </section>
+
+      <div class="duas-colunas">
+        <section class="painel" aria-labelledby="tituloFolgas">
+          <h2 id="tituloFolgas">Folgas lançadas</h2>
+          <div id="listaFolgas"></div>
+        </section>
+        <section class="painel" aria-labelledby="tituloAlertas">
+          <h2 id="tituloAlertas">Alertas</h2>
+          <div id="listaAlertas"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>Escala 5x2 · protótipo acadêmico (IFSUL – TSI) · dados fictícios</footer>
+</body>
+</html>

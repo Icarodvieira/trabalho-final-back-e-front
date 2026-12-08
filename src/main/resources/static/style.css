@@ -1,0 +1,547 @@
+/* Escala 5x2 — folha de estilo única de todas as páginas */
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    background: #f4f7f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* Garante que o atributo hidden esconda mesmo elementos com display definido */
+[hidden] {
+    display: none !important;
+}
+
+/* Cabeçalho */
+
+header {
+    background: #103c35;
+    color: white;
+    padding: 28px 0;
+}
+
+header p {
+    color: #d3e5dd;
+    margin: 0;
+}
+
+.conteudo {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 16px;
+}
+
+h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+nav a {
+    color: white;
+}
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration-thickness: 2px;
+}
+
+/* Conteúdo principal ("main.conteudo" para vencer o padding de .conteudo) */
+
+main.conteudo {
+    padding-top: 24px;
+    padding-bottom: 32px;
+}
+
+.painel {
+    background: white;
+    padding: 24px;
+    margin-bottom: 18px;
+    border: 1px solid #dce7e3;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #173a3010;
+}
+
+.secao-titulo {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.secao-titulo h2,
+.secao-titulo p {
+    margin: 0;
+}
+
+.secao-titulo p {
+    color: #607268;
+    margin-top: 4px;
+}
+
+/* Formulários */
+
+label {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #baccc4;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: normal;
+    background: white;
+    color: #1e293b;
+}
+
+input:disabled,
+select:disabled {
+    background: #eef2f0;
+    color: #7b8a82;
+}
+
+.campos,
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 16px;
+}
+
+.filtros {
+    grid-template-columns: 2fr 1fr;
+}
+
+.campos-duas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dica {
+    margin: 0 0 8px;
+    color: #607268;
+    font-size: 14px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Botões */
+
+button,
+.botao-link {
+    display: inline-block;
+    background: #146b4c;
+    border: 0;
+    border-radius: 6px;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 12px 18px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover,
+.botao-link:hover {
+    background: #0e533b;
+}
+
+button:disabled {
+    background: #9aaea5;
+    cursor: not-allowed;
+}
+
+.botao-secundario {
+    background: #e2efe7;
+    color: #174f38;
+}
+
+.botao-secundario:hover {
+    background: #d0e3d9;
+}
+
+.botao-perigo {
+    background: #a63f40;
+}
+
+.botao-perigo:hover {
+    background: #7d2f30;
+}
+
+.botao-pequeno {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+/* Cartões da página inicial */
+
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cartao {
+    border: 1px solid #d9e6df;
+    border-radius: 9px;
+    padding: 18px;
+}
+
+.cartao p {
+    color: #516157;
+    margin: 6px 0;
+}
+
+.cartao p.aviso {
+    color: #9d3b30;
+}
+
+.cartao .botao-link {
+    margin-top: 10px;
+}
+
+/* Tabelas */
+
+.contador {
+    color: #607268;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e8efeb;
+    vertical-align: middle;
+}
+
+th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #607268;
+}
+
+.acoes-tabela {
+    white-space: nowrap;
+}
+
+.acoes-tabela > * + * {
+    margin-left: 6px;
+}
+
+/* Selo de colaborador com folgas pendentes */
+.selo {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff1cc;
+    color: #7a5200;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Escala: indicadores de capacidade */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 12px;
+}
+
+.indicadores div {
+    background: #f1f6f3;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.indicadores dt {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #607268;
+}
+
+.indicadores dd {
+    margin: 4px 0 0;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.indicadores small {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #607268;
+}
+
+.situacao {
+    margin: 0 0 16px;
+}
+
+/* Escala: grade semanal (7 colunas, segunda -> domingo) */
+
+.grade-semana {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.dia {
+    border: 1px solid #d9e6df;
+    border-radius: 9px;
+    padding: 10px;
+    background: #fbfdfc;
+}
+
+.dia h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.dia h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #607268;
+    margin: 12px 0 4px;
+}
+
+.dia ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+}
+
+.dia li {
+    padding: 2px 0;
+    overflow-wrap: anywhere;
+}
+
+.dia .vazio,
+.dia .aviso {
+    margin: 0;
+    font-size: 13px;
+}
+
+.dia .aviso {
+    margin-top: 10px;
+}
+
+.resumo-dia {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #516157;
+}
+
+/* Dia que não atende o mínimo */
+.dia.abaixo-minimo {
+    border: 2px solid #c0392b;
+    background: #fff1ef;
+}
+
+/* Escala: folgas lançadas e alertas */
+
+.duas-colunas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+    align-items: start;
+}
+
+.lista-itens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lista-itens li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e8efeb;
+}
+
+.lista-alertas {
+    margin: 0;
+    padding-left: 20px;
+    color: #7a5200;
+}
+
+.lista-alertas li {
+    padding: 4px 0;
+}
+
+/* Mensagens e estados de carregamento, vazio e erro */
+
+.mensagem {
+    display: none;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+    padding: 12px 16px;
+    background: #dbf2e5;
+    color: #194b31;
+    border-radius: 8px;
+    margin: 0 0 18px;
+    box-shadow: 0 3px 12px #173a3020;
+}
+
+.mensagem.visivel {
+    display: block;
+}
+
+.mensagem.erro {
+    background: #ffe3df;
+    color: #8e302b;
+}
+
+.carregando {
+    color: #607268;
+    font-style: italic;
+}
+
+.vazio {
+    color: #607268;
+}
+
+.erro-lista,
+.aviso {
+    font-weight: bold;
+    color: #9d3b30;
+}
+
+/* Rodapé */
+
+footer {
+    text-align: center;
+    color: #6b7c71;
+    font-size: 13px;
+    padding: 0 20px 24px;
+}
+
+/* Telas médias: a grade semanal passa para 4 colunas */
+
+@media (max-width: 980px) {
+    .grade-semana {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cartoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celular: tudo em uma coluna */
+
+@media (max-width: 720px) {
+    .conteudo {
+        padding: 0 14px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .painel {
+        padding: 18px;
+    }
+
+    .campos,
+    .filtros,
+    .cartoes,
+    .indicadores,
+    .grade-semana,
+    .duas-colunas {
+        grid-template-columns: 1fr;
+    }
+
+    .secao-titulo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* A tabela vira uma lista de cartões; o rótulo vem do atributo data-rotulo */
+    thead {
+        display: none;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+    }
+
+    tr {
+        border: 1px solid #dce7e3;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+    }
+
+    td {
+        border: 0;
+        padding: 3px 0;
+    }
+
+    td[data-rotulo]::before {
+        content: attr(data-rotulo) ": ";
+        font-weight: bold;
+    }
+
+    .acoes-tabela {
+        padding-top: 8px;
+    }
+}

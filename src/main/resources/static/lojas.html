@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lojas - Escala 5x2</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/lojas.js"></script>
+</head>
+<body>
+  <header>
+    <div class="conteudo">
+      <h1>Escala 5x2</h1>
+      <p>Lojas e mínimo de colaboradores por dia</p>
+      <nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="lojas.html" aria-current="page">Lojas</a>
+        <a href="colaboradores.html">Colaboradores</a>
+        <a href="escala.html">Escala</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+    <section class="painel" aria-labelledby="tituloFormulario">
+      <h2 id="tituloFormulario">Cadastrar loja</h2>
+      <form id="formLoja">
+        <div class="campos">
+          <label>Nome<input name="nome" required maxlength="100" placeholder="Ex.: Loja Centro"></label>
+          <label>Cidade<input name="cidade" required maxlength="80" placeholder="Ex.: Pelotas"></label>
+          <label>Mínimo de colaboradores por dia<input name="minimoPorDia" type="number" min="1" required value="2"></label>
+        </div>
+        <div class="acoes">
+          <button type="submit" id="salvarLoja">Cadastrar loja</button>
+          <button type="button" class="botao-secundario" id="cancelarEdicao" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="painel" aria-labelledby="tituloLista">
+      <div class="secao-titulo">
+        <h2 id="tituloLista">Lojas cadastradas</h2>
+        <button type="button" class="botao-secundario" id="atualizar">Atualizar</button>
+      </div>
+      <div id="listaLojas"></div>
+    </section>
+  </main>
+
+  <footer>Escala 5x2 · protótipo acadêmico (IFSUL – TSI) · dados fictícios</footer>
+</body>
+</html>
