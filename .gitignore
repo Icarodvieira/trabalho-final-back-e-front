@@ -1,0 +1,9 @@
+CLAUDE.md
+referencia/
+PLANO_ESCALA_5X2.md
+.gradle/
+build/
+.idea/
+*.iml
+out/
+.env

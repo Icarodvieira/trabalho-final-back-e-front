@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: escala-5x2
+  profiles:
+    default: h2
